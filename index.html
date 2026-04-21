@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Mapa pełna ze skanu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+<style>
+#map { height: 100vh; }
+</style>
+</head>
+
+<body>
+<div id="map"></div>
+
+<script>
+
+// ===== MAPA =====
+var map = L.map('map').setView([20, 0], 2);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+// ===== IKONA =====
+function icon(color){
+    return L.divIcon({
+        html:`<div style="background:${color};width:10px;height:10px;border-radius:50%"></div>`
+    });
+}
+
+// ===== WARSTWY =====
+var mountains = L.markerClusterGroup();
+var rivers = L.markerClusterGroup();
+var deserts = L.markerClusterGroup();
+var seas = L.markerClusterGroup();
+var gulfs = L.markerClusterGroup();
+var islands = L.markerClusterGroup();
+var regions = L.markerClusterGroup();
+var plains = L.markerClusterGroup();
+var lakes = L.markerClusterGroup();
+var oceans = L.markerClusterGroup();
+
+// ===== FUNKCJA =====
+function add(layer,name,lat,lon,type,color){
+    L.marker([lat,lon],{icon:icon(color)})
+    .bindPopup(`<b>${name}</b><br>${type}`)
+    .addTo(layer);
+}
+
+// ===== DANE ZE SKANU =====
+
+// GÓRY
+add(mountains,"Alpy",46,10,"Góry","brown");
+add(mountains,"Andy",-20,-70,"Góry","brown");
+add(mountains,"Atlas",31,-5,"Góry","brown");
+add(mountains,"Himalaje",28,87,"Góry","brown");
+add(mountains,"Karpaty",48,24,"Góry","brown");
+add(mountains,"Kaukaz",43,45,"Góry","brown");
+add(mountains,"Kordyliery",45,-110,"Góry","brown");
+add(mountains,"Pamir",38,73,"Góry","brown");
+add(mountains,"Sudety",50,16,"Góry","brown");
+add(mountains,"Tienszan",42,80,"Góry","brown");
+add(mountains,"Ural",60,60,"Góry","brown");
+
+// RZEKI
+add(rivers,"Amazonka",-3,-60,"Rzeka","blue");
+add(rivers,"Dunaj",45,20,"Rzeka","blue");
+add(rivers,"Eufrat",33,44,"Rzeka","blue");
+add(rivers,"Ganges",25,83,"Rzeka","blue");
+add(rivers,"Huang He",35,110,"Rzeka","blue");
+add(rivers,"Indus",30,70,"Rzeka","blue");
+add(rivers,"Jangcy",30,112,"Rzeka","blue");
+add(rivers,"Kongo",-2,23,"Rzeka","blue");
+add(rivers,"Missisipi",35,-90,"Rzeka","blue");
+add(rivers,"Nil",15,30,"Rzeka","blue");
+add(rivers,"Niger",17,8,"Rzeka","blue");
+add(rivers,"Ren",50,7,"Rzeka","blue");
+add(rivers,"Wołga",53,45,"Rzeka","blue");
+
+// PUSTYNIE
+add(deserts,"Sahara",23,13,"Pustynia","orange");
+add(deserts,"Gobi",42,103,"Pustynia","orange");
+add(deserts,"Atacama",-24,-69,"Pustynia","orange");
+add(deserts,"Kalahari",-23,24,"Pustynia","orange");
+add(deserts,"Takla Makan",38,83,"Pustynia","orange");
+add(deserts,"Arabska",23,45,"Pustynia","orange");
+add(deserts,"Libijska",25,25,"Pustynia","orange");
+
+// MORZA
+add(seas,"Bałtyckie",58,20,"Morze","purple");
+add(seas,"Barentsa",75,40,"Morze","purple");
+add(seas,"Beringa",58,-175,"Morze","purple");
+add(seas,"Czarne",43,35,"Morze","purple");
+add(seas,"Czerwone",20,40,"Morze","purple");
+add(seas,"Norweskie",65,5,"Morze","purple");
+add(seas,"Ochockie",55,150,"Morze","purple");
+add(seas,"Śródziemne",35,18,"Morze","purple");
+add(seas,"Timor",-10,125,"Morze","purple");
+add(seas,"Arabskie",15,65,"Morze","purple");
+
+// ZATOKI
+add(gulfs,"Adeńska",12,45,"Zatoka","pink");
+add(gulfs,"Alaska",60,-145,"Zatoka","pink");
+add(gulfs,"Bengalska",15,90,"Zatoka","pink");
+add(gulfs,"Biskajska",45,-5,"Zatoka","pink");
+add(gulfs,"Botnicka",63,20,"Zatoka","pink");
+add(gulfs,"Gwinejska",0,5,"Zatoka","pink");
+add(gulfs,"Hudsona",60,-85,"Zatoka","pink");
+add(gulfs,"Meksykańska",25,-90,"Zatoka","pink");
+add(gulfs,"Perska",25,52,"Zatoka","pink");
+
+// WYSPY
+add(islands,"Borneo",1,114,"Wyspa","green");
+add(islands,"Cejlon",7,81,"Wyspa","green");
+add(islands,"Grenlandia",72,-40,"Wyspa","green");
+add(islands,"Islandia",65,-19,"Wyspa","green");
+add(islands,"Jawa",-7,110,"Wyspa","green");
+add(islands,"Kuba",21,-80,"Wyspa","green");
+add(islands,"Madagaskar",-20,47,"Wyspa","green");
+add(islands,"Nowa Zelandia",-41,174,"Wyspa","green");
+add(islands,"Sumatra",-1,102,"Wyspa","green");
+add(islands,"Tasmania",-42,147,"Wyspa","green");
+add(islands,"Wielka Brytania",55,-3,"Wyspa","green");
+
+// REGIONY
+add(regions,"Syberia",60,100,"Region","gray");
+add(regions,"Patagonia",-45,-70,"Region","gray");
+add(regions,"Mezopotamia",33,44,"Region","gray");
+add(regions,"Transylwania",46,25,"Region","gray");
+add(regions,"Mandżuria",45,125,"Region","gray");
+
+// NIZINY
+add(plains,"Nizina Amazonki",-5,-60,"Nizina","yellow");
+add(plains,"Nizina Gangesu",25,85,"Nizina","yellow");
+add(plains,"Nizina Wschodnioeuropejska",55,30,"Nizina","yellow");
+add(plains,"Nizina Zachodniosyberyjska",60,70,"Nizina","yellow");
+
+// JEZIORA
+add(lakes,"Bajkał",53,108,"Jezioro","cyan");
+add(lakes,"Wiktorii",-1,33,"Jezioro","cyan");
+
+// OCEANY
+add(oceans,"Ocean Atlantycki",0,-30,"Ocean","navy");
+add(oceans,"Ocean Spokojny",0,-150,"Ocean","navy");
+add(oceans,"Ocean Indyjski",-20,80,"Ocean","navy");
+add(oceans,"Ocean Arktyczny",80,0,"Ocean","navy");
+
+// ===== WARSTWY =====
+L.control.layers(null,{
+"⛰️ Góry": mountains,
+"🌊 Rzeki": rivers,
+"🏜️ Pustynie": deserts,
+"🌊 Morza": seas,
+"🌊 Zatoki": gulfs,
+"🏝️ Wyspy": islands,
+"📍 Regiony": regions,
+"🟨 Niziny": plains,
+"💧 Jeziora": lakes,
+"🌍 Oceany": oceans
+}).addTo(map);
+
+// start
+map.addLayer(mountains);
+
+</script>
+</body>
+</html>
